@@ -13,8 +13,8 @@ using(var scope=app.Services.CreateScope()){var db=scope.ServiceProvider.GetRequ
 app.MapGet("/api/health",async(OllamaService o,CancellationToken ct)=>Results.Ok(new{status="ok",runtime=await o.GetStatusAsync(ct)}));
 app.MapGet("/api/models",async(OllamaService o,CancellationToken ct)=>{try{return Results.Ok(await o.ListModelsAsync(ct));}catch(HttpRequestException e){return Results.Problem(e.Message,statusCode:503,title:"Ollama unavailable");}});
 app.MapPost("/api/models/pull",async(PullRequest r,OllamaService o,CancellationToken ct)=>{if(string.IsNullOrWhiteSpace(r.Name))return Results.BadRequest(new{error="Model name is required."});try{return Results.Ok(await o.PullModelAsync(r.Name.Trim(),ct));}catch(HttpRequestException e){return Results.Problem(e.Message,statusCode:503,title:"Model pull failed");}});
-app.MapGet("/api/conversations",async(LocalAiDbContext db,CancellationToken ct)=>Results.Ok(await db.Conversations.OrderByDescending(x=>x.UpdatedAt).ToListAsync(ct)));
-app.MapGet("/api/conversations/{id:guid}",async(Guid id,LocalAiDbContext db,CancellationToken ct)=>{var c=await db.Conversations.Include(x=>x.Messages).FirstOrDefaultAsync(x=>x.Id==id,ct);return c is null?Results.NotFound():Results.Ok(c);});
+app.MapGet("/api/conversations",async(LocalAiDbContext db,CancellationToken ct)=>{var items=await db.Conversations.ToListAsync(ct);return Results.Ok(items.OrderByDescending(x=>x.UpdatedAt));});
+app.MapGet("/api/conversations/{id:guid}",async(Guid id,LocalAiDbContext db,CancellationToken ct)=>{var item=await db.Conversations.Include(x=>x.Messages).FirstOrDefaultAsync(x=>x.Id==id,ct);if(item is null)return (IResult)Results.NotFound();return Results.Ok(item);});
 app.MapPost("/api/chat",async(ChatRequest r,LocalAiDbContext db,OllamaService ollama,HttpContext ctx,CancellationToken ct)=>{
  if(string.IsNullOrWhiteSpace(r.Model)||string.IsNullOrWhiteSpace(r.Message))return Results.BadRequest(new{error="Model and message are required."});
  var c=r.ConversationId is Guid id?await db.Conversations.Include(x=>x.Messages).FirstOrDefaultAsync(x=>x.Id==id,ct):null;
