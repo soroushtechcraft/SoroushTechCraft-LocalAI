@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using STC.LocalAI.Api.Data;
 using STC.LocalAI.Api.Services;
 var builder=WebApplication.CreateBuilder(args);
+builder.WebHost.UseUrls("http://localhost:5080");
 var ollamaUrl=builder.Configuration["Ollama:BaseUrl"]??"http://127.0.0.1:11434";
 var dbPath=builder.Configuration["Database:Path"]??"data/stc-localai.db";
 Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(dbPath))!);
