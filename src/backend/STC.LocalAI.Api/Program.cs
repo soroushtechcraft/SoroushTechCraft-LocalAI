@@ -45,6 +45,14 @@ app.MapPost("/api/models/pull", async (PullRequest request, OllamaService ollama
     catch (HttpRequestException ex) { return Results.Problem(ex.Message, statusCode: 503, title: "Model pull failed"); }
 });
 
+app.MapDelete("/api/models", async (DeleteModelRequest request, OllamaService ollama, CancellationToken ct) =>
+{
+    if (string.IsNullOrWhiteSpace(request.Name))
+        return (IResult)Results.BadRequest(new { error = "Model name is required." });
+    try { await ollama.DeleteModelAsync(request.Name.Trim(), ct); return Results.NoContent(); }
+    catch (HttpRequestException ex) { return Results.Problem(ex.Message, statusCode: 503, title: "Ollama model deletion failed"); }
+});
+
 app.MapGet("/api/conversations", async (LocalAiDbContext db, CancellationToken ct) =>
 {
     var items = await db.Conversations.ToListAsync(ct);
@@ -56,6 +64,15 @@ app.MapGet("/api/conversations/{id:guid}", async (Guid id, LocalAiDbContext db, 
     var item = await db.Conversations.Include(x => x.Messages).FirstOrDefaultAsync(x => x.Id == id, ct);
     if (item is null) return (IResult)Results.NotFound();
     return Results.Ok(item);
+});
+
+app.MapDelete("/api/conversations/{id:guid}", async (Guid id, LocalAiDbContext db, CancellationToken ct) =>
+{
+    var item = await db.Conversations.FindAsync([id], ct);
+    if (item is null) return (IResult)Results.NotFound();
+    db.Conversations.Remove(item);
+    await db.SaveChangesAsync(ct);
+    return Results.NoContent();
 });
 
 app.MapPost("/api/chat", async (ChatRequest request, LocalAiDbContext db, OllamaService ollama, HttpContext context, CancellationToken ct) =>
@@ -113,5 +130,5 @@ app.MapPost("/api/chat", async (ChatRequest request, LocalAiDbContext db, Ollama
 
 app.Run();
 
-public sealed record PullRequest(string Name);
+public sealed record PullRequest(string Name);\npublic sealed record DeleteModelRequest(string Name);
 public sealed record ChatRequest(string Model, string Message, Guid? ConversationId = null);
