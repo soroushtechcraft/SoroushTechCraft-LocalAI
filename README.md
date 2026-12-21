@@ -6,6 +6,8 @@ A local-first AI workspace for managing and chatting with locally hosted languag
 
 > **Status: Foundation / early development.** Roadmap items are not claimed as completed.
 
+**Languages:** [فارسی](README.fa.md) · [Русский](README.ru.md) · English
+
 ## Architecture
 
 ```text
