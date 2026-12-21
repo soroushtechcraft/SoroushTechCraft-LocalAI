@@ -13,6 +13,13 @@ public sealed class OllamaService(HttpClient http) {
   using var r=await http.GetAsync("api/tags",ct); r.EnsureSuccessStatusCode();
   using var d=await JsonDocument.ParseAsync(await r.Content.ReadAsStreamAsync(ct),cancellationToken:ct); return d.RootElement.Clone();
  }
+ public async Task DeleteModelAsync(string name,CancellationToken ct) {
+  using var request=new HttpRequestMessage(HttpMethod.Delete,"api/delete") {
+   Content=JsonContent.Create(new {name})
+  };
+  using var response=await http.SendAsync(request,ct);
+  response.EnsureSuccessStatusCode();
+ }
  public async Task<JsonElement> PullModelAsync(string name,CancellationToken ct) {
   using var r=await http.PostAsJsonAsync("api/pull",new {name,stream=false},ct); r.EnsureSuccessStatusCode();
   using var d=await JsonDocument.ParseAsync(await r.Content.ReadAsStreamAsync(ct),cancellationToken:ct); return d.RootElement.Clone();
