@@ -1,7 +1,7 @@
 # Installation and development
 
 ## Requirements
-- .NET SDK 8.x
+- .NET SDK 10.x
 - Node.js LTS and npm
 - Ollama
 - Optional: CMake 3.20+ and a C++20 compiler
