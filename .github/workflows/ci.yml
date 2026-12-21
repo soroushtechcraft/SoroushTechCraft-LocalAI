@@ -1,0 +1,38 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  backend:
+    name: .NET API
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet restore src/backend/STC.LocalAI.Api/STC.LocalAI.Api.csproj
+      - run: dotnet build src/backend/STC.LocalAI.Api/STC.LocalAI.Api.csproj --no-restore
+  frontend:
+    name: Angular
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+        working-directory: src/frontend
+      - run: npm run build
+        working-directory: src/frontend
+  native:
+    name: C++20
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S src/native/STC.Native -B build/native
+      - run: cmake --build build/native --config Release
+      - run: ctest --test-dir build/native --output-on-failure
