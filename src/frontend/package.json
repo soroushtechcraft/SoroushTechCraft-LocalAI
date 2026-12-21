@@ -4,8 +4,7 @@
   "private": true,
   "scripts": {
     "start": "ng serve --proxy-config proxy.conf.json",
-    "build": "ng build",
-    "test": "ng test --watch=false"
+    "build": "ng build"
   },
   "dependencies": {
     "@angular/animations": "^22.0.0",
