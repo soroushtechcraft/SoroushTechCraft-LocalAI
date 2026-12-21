@@ -16,6 +16,7 @@ jobs:
           dotnet-version: 8.0.x
       - run: dotnet restore src/backend/STC.LocalAI.Api/STC.LocalAI.Api.csproj
       - run: dotnet build src/backend/STC.LocalAI.Api/STC.LocalAI.Api.csproj --no-restore
+      - run: dotnet test tests/backend/STC.LocalAI.Api.Tests.csproj
   frontend:
     name: Angular
     runs-on: ubuntu-latest
