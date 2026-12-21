@@ -110,28 +110,21 @@ app.MapPost("/api/chat", async (ChatRequest request, LocalAiDbContext db, Ollama
         {
             answer.Append(token);
             var payload = System.Text.Json.JsonSerializer.Serialize(new { token, conversationId = conversation.Id });
-            await context.Response.WriteAsync($"data: {payload}
-
-", ct);
+            await context.Response.WriteAsync($"data: {payload}\n\n", ct);
             await context.Response.Body.FlushAsync(ct);
         }
 
         conversation.Messages.Add(new ChatMessage { Role = "assistant", Content = answer.ToString() });
         conversation.UpdatedAt = DateTimeOffset.UtcNow;
         await db.SaveChangesAsync(ct);
-        await context.Response.WriteAsync("data: [DONE]
-
-", ct);
+        await context.Response.WriteAsync("data: [DONE]\n\n", ct);
         await context.Response.Body.FlushAsync(ct);
     }
     catch (OperationCanceledException) when (ct.IsCancellationRequested) { }
     catch (Exception ex)
     {
         var error = System.Text.Json.JsonSerializer.Serialize(new { error = ex.Message });
-        await context.Response.WriteAsync($"event: error
-data: {error}
-
-", CancellationToken.None);
+        await context.Response.WriteAsync($"event: error\ndata: {error}\n\n", CancellationToken.None);
     }
 });
 
