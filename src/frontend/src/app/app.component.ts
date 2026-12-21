@@ -13,7 +13,7 @@ interface Health {status:string;runtime:{connected:boolean;endpoint:string}}
 <aside class="panel models"><div class="panel-head"><div><small>OLLAMA LIBRARY</small><h2>Installed models</h2></div><button class="mini" (click)="refresh()">↻</button></div><div class="no-models" *ngIf="!models.length">No models detected.<code>ollama pull qwen2.5:7b</code></div><div class="model" *ngFor="let m of models"><div><b>{{m.name}}</b><small>{{formatSize(m.size)}}</small></div><button class="mini" (click)="selectedModel=m.name">Use</button></div><div class="pull"><label>PULL A MODEL</label><input [(ngModel)]="pullName" placeholder="e.g. qwen2.5:7b"><button (click)="pull()" [disabled]="pulling||!pullName.trim()">{{pulling?'Pulling…':'Pull model'}}</button><small>{{pullStatus}}</small></div></aside></section><footer>STC LOCALAI STUDIO <span>YOUR AI · YOUR HARDWARE · YOUR DATA</span></footer></section></main>`})
 export class AppComponent implements OnInit {
  private readonly http=inject(HttpClient);
- connected=false;endpoint='http://127.0.0.1:11434';models:ModelItem[]=[];selectedModel='';draft='';prompt='';answer='';busy=false;pulling=false;pullName='';pullStatus='';
+ connected=false;endpoint='http://127.0.0.1:11434';models:ModelItem[]=[];selectedModel='';conversationId:string|null=null;draft='';prompt='';answer='';busy=false;pulling=false;pullName='';pullStatus='';
  ngOnInit():void{this.refresh()}
  refresh():void{
   this.http.get<Health>('/api/health').subscribe({next:x=>{this.connected=x.runtime.connected;this.endpoint=x.runtime.endpoint},error:()=>this.connected=false});
@@ -23,11 +23,11 @@ export class AppComponent implements OnInit {
   const message=this.draft.trim();if(!message||!this.selectedModel||this.busy)return;
   this.prompt=message;this.draft='';this.answer='';this.busy=true;
   try{
-   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:this.selectedModel,message})});
+   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:this.selectedModel,message,conversationId:this.conversationId})});
    if(!response.ok||!response.body)throw new Error('Chat request failed');
    const reader=response.body.getReader();const decoder=new TextDecoder();let buffer='';
    while(true){const part=await reader.read();if(part.done)break;buffer+=decoder.decode(part.value,{stream:true});const lines=buffer.split('\n');buffer=lines.pop()??'';
-    for(const line of lines){if(!line.startsWith('data: ')||line==='data: [DONE]')continue;try{this.answer+=JSON.parse(line.slice(6)).token??''}catch{/* ignore malformed SSE event */}}
+    for(const line of lines){if(!line.startsWith('data: ')||line==='data: [DONE]')continue;try{const event=JSON.parse(line.slice(6)) as {token?:string;conversationId?:string};if(event.conversationId)this.conversationId=event.conversationId;this.answer+=event.token??''}catch{/* ignore malformed SSE event */}}
    }
   }catch{this.answer='Request failed. Verify that the API and Ollama are running.'}finally{this.busy=false}
  }
