@@ -26,7 +26,8 @@ Items are planned unless explicitly checked. Checked means source code exists, n
 - [ ] Context window controls
 
 ## 0.4 Native hardware
-- [ ] OS-specific CPU and memory information
+- [x] Basic OS family, logical CPU count, and physical memory reporting (Windows / Linux; total memory on macOS)
+- [ ] Detailed OS-specific memory telemetry and GPU / VRAM discovery
 - [ ] GPU vendor and VRAM adapters
 - [ ] Native interop contract with .NET
 - [ ] Resource telemetry and tests
