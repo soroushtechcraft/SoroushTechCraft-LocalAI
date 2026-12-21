@@ -68,7 +68,7 @@ app.MapGet("/api/conversations/{id:guid}", async (Guid id, LocalAiDbContext db, 
 
 app.MapDelete("/api/conversations/{id:guid}", async (Guid id, LocalAiDbContext db, CancellationToken ct) =>
 {
-    var item = await db.Conversations.FindAsync([id], ct);
+    var item = await db.Conversations.FindAsync(new object[] { id }, ct);
     if (item is null) return (IResult)Results.NotFound();
     db.Conversations.Remove(item);
     await db.SaveChangesAsync(ct);
