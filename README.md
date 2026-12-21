@@ -13,7 +13,7 @@ A local-first AI workspace for managing and chatting with locally hosted languag
 ```text
 Angular UI (Node.js toolchain)
        | HTTP / SSE
-ASP.NET Core Web API (.NET 8)
+ASP.NET Core Web API (.NET 10)
        |                    |
 SQLite + EF Core        Ollama HTTP API (loopback)
                             |
@@ -29,14 +29,14 @@ Ollama is the inference runtime in the initial release. This project does not re
 |---|---|
 | Frontend | Angular + TypeScript |
 | Tooling | Node.js + npm |
-| Backend | ASP.NET Core / C# (.NET 8) |
+| Backend | ASP.NET Core / C# (.NET 10) |
 | Database | SQLite + EF Core |
 | Native | C++20 + CMake |
 | Inference | Ollama local HTTP API |
 | Tests / CI | xUnit, CTest, GitHub Actions |
 
 ## Quick start
-Requirements: .NET 8 SDK, Node.js LTS, npm, Ollama, and optionally CMake 3.20+ with a C++20 compiler.
+Requirements: .NET 10 SDK, Node.js LTS, npm, Ollama, and optionally CMake 3.20+ with a C++20 compiler.
 
 Pull a model suitable for your hardware:
 ```bash
