@@ -1,28 +1,12 @@
 # Security Policy
 
 ## Supported versions
+Reports are accepted for the latest code on `main`.
 
-Security reports are accepted for the latest code on the `main` branch. STC LocalAI Studio is maintained as an evolving project; older commits and unreleased development snapshots may not receive security fixes.
+## Reporting
+Do not disclose exploit details or secrets in public issues. Use GitHub private vulnerability reporting when available; otherwise contact the maintainer through the profile. Include affected commit, .NET/Node/Ollama versions, impact, and reproduction steps.
 
-## Reporting a vulnerability
+## Scope
+The initial API is intended for loopback-only use. Do not expose the API or Ollama's unauthenticated endpoint to a LAN or public network without authentication, authorization, TLS, origin validation, and a threat-model review. Treat downloaded model weights and packages as third-party artifacts with separate licenses.
 
-Please do not publish exploitable details, credentials, personal data, or proof-of-concept payloads in public issues.
-
-Use GitHub's **Report a vulnerability** option in the repository's Security tab when private vulnerability reporting is available. If that option is unavailable, contact the maintainer through the GitHub profile and request a private disclosure channel. Include:
-- The affected commit or release and relevant ASP.NET Core, Angular, SQLite, C++, Ollama, and Node.js versions.
-- A concise impact assessment and reproducible steps.
-- Any safe logs or minimal proof needed to verify the issue.
-
-Allow reasonable time for triage and a coordinated fix before public disclosure. Do not access, modify, or exfiltrate data that does not belong to you.
-
-## Security scope and limitations
-
-The initial API is intended for loopback-only use. Do not expose the API or Ollama's unauthenticated endpoint to a LAN or public network without authentication, authorization, TLS, origin validation, and a threat-model review. Treat downloaded model weights and third-party packages as separately licensed and untrusted artifacts.
-
-## Maintainer practices
-
-- Never commit API keys, bot tokens, passwords, private keys, or production configuration.
-- Keep dependencies and GitHub Actions updated; review automated dependency alerts.
-- Validate untrusted input and apply least-privilege access.
-- Add regression tests for confirmed vulnerabilities.
-- Do not claim a security audit or production readiness unless independently verified.
+Never commit secrets. No independent security audit is claimed.

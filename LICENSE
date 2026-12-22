@@ -18,8 +18,7 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 
 TRADEMARK AND BRAND NOTICE
 
-This license applies to the repository's source code. It does not grant
-permission to use the SoroushTechCraft name, logo, visual identity, or other
-brand identifiers as trademarks, endorsements, or branding assets. Such use
-requires separate permission from the brand owner. Third-party components and
-assets remain subject to their respective licenses and terms.
+This license applies to source code only. It does not grant permission to use
+the SoroushTechCraft name, logo, or other brand identifiers as trademarks.
+Third-party runtimes, packages, and model weights remain subject to their
+respective licenses and terms.
