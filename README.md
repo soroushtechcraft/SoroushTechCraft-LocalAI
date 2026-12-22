@@ -71,6 +71,10 @@ ctest --test-dir build/native --output-on-failure
 ## Offline operation
 After installation, dependency restoration, model downloads, and configuration, local inference and local data workflows are designed to work without internet. First-time setup, updates, package restore, and model downloads require connectivity. The application must never silently fall back to a hosted model provider. See [API reference](docs/API.md), [offline guide](docs/OFFLINE.md), [architecture](docs/ARCHITECTURE.md), [security model](docs/SECURITY.md), and [roadmap](docs/ROADMAP.md).
 
+## Wiki
+
+The project handbook is available in the repository's [Wiki-style documentation](docs/wiki/Home.md). It covers setup, architecture, model management, API usage, privacy, security, troubleshooting, and the roadmap. Persian and Russian introductions are also available: [فارسی](docs/wiki/Home.fa.md) · [Русский](docs/wiki/Home.ru.md).
+
 ## Security
 Keep the API and Ollama bound to loopback. Do not expose Ollama's unauthenticated local API to a LAN or public network without an explicit security design. See [docs/SECURITY.md](docs/SECURITY.md).
 
