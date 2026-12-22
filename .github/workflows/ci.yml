@@ -10,7 +10,7 @@ jobs:
     name: .NET API
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
@@ -21,7 +21,7 @@ jobs:
     name: Angular
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 24.15.0
@@ -33,7 +33,7 @@ jobs:
     name: C++20
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: cmake -S src/native/STC.Native -B build/native
       - run: cmake --build build/native --config Release
       - run: ctest --test-dir build/native --output-on-failure
