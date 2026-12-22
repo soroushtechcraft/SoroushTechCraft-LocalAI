@@ -18,14 +18,14 @@ It is designed around a simple principle: **your prompts, conversations, and mod
 
 | Guide | What you will learn |
 |---|---|
-| [Quick Start](Quick-Start) | Install prerequisites and launch the stack |
-| [Architecture](Architecture) | Understand the frontend, API, database, and Ollama boundaries |
-| [Model Management](Model-Management) | Pull, inspect, and remove local models |
-| [API Reference](API-Reference) | Use REST endpoints and server-sent events |
-| [Data and Privacy](Data-and-Privacy) | Understand local storage and offline behavior |
-| [Security Guide](Security-Guide) | Keep local services and data protected |
-| [Troubleshooting](Troubleshooting) | Diagnose common setup and runtime failures |
-| [Roadmap](Roadmap) | See planned work and current boundaries |
+| [Quick Start](Quick-Start.md) | Install prerequisites and launch the stack |
+| [Architecture](Architecture.md) | Understand the frontend, API, database, and Ollama boundaries |
+| [Model Management](Model-Management.md) | Pull, inspect, and remove local models |
+| [API Reference](API-Reference.md) | Use REST endpoints and server-sent events |
+| [Data and Privacy](Data-and-Privacy.md) | Understand local storage and offline behavior |
+| [Security Guide](Security-Guide.md) | Keep local services and data protected |
+| [Troubleshooting](Troubleshooting.md) | Diagnose common setup and runtime failures |
+| [Roadmap](Roadmap.md) | See planned work and current boundaries |
 
 ## Technology at a glance
 
